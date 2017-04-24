@@ -1,0 +1,2 @@
+- If you have any questions about STRetch, please email harriet.dashnow@mcri.edu.au.
+- To report a bug, please submit a GitHub issue, or email me.
