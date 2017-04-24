@@ -4,4 +4,6 @@
 
 [Running STRetch](Running-STRetch)
 
+[Questions and Bugs](Questions-and-Bugs)
+
 [License](License)
