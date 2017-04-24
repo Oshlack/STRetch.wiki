@@ -1,4 +1,7 @@
-Home
-Installing STRetch
-Running STRetch
-License
+[Home]
+
+[Installing STRetch]
+
+[Running STRetch]
+
+[License]
