@@ -1,4 +1,4 @@
-[Home](https://github.com/Oshlack/STRetch/wiki)
+[Home](wiki)
 
 [Installing STRetch](https://github.com/Oshlack/STRetch/wiki/Installing-STRetch)
 
