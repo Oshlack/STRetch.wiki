@@ -1,7 +1,7 @@
-[Home]
+[Home](https://github.com/Oshlack/STRetch/wiki)
 
-[Installing STRetch]
+[Installing STRetch](https://github.com/Oshlack/STRetch/wiki/Installing-STRetch)
 
-[Running STRetch]
+[Running STRetch](https://github.com/Oshlack/STRetch/wiki/Running-STRetch)
 
-[License]
+[License](https://github.com/Oshlack/STRetch/wiki/License)
