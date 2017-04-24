@@ -1,5 +1,3 @@
-## Installing STRetch
-
 ### Requirements
 
 [Bpipe](http://docs.bpipe.org/)
