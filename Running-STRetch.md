@@ -46,9 +46,7 @@ On multiple samples:
 
 `bpipe run STRetch/pipelines/STRetch_wgs_pipeline.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
 
-#### Whole genome sequencing starting from mapped bam files
-
-**STRetch_wgs_bam_pipeline.groovy**
+#### Whole genome sequencing starting from mapped bam files: _STRetch_wgs_bam_pipeline.groovy_
 
 This pipeline takes a position sorted mapped bam file and extracts reads from it likely to contain STR sequence. These reads are then mapped against a new reference genome containg STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
 
@@ -56,9 +54,7 @@ This pipeline takes a position sorted mapped bam file and extracts reads from it
 
 STR_positions.bed is a bed file defining the positions of all STRs in the genome. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline.
 
-#### Exome or other targeted sequencing, starting from fastq files
-
-**STRetch_exome_pipeline.groovy**
+#### Exome or other targeted sequencing, starting from fastq files: _STRetch_exome_pipeline.groovy_
 
 Note that because STRetch assumes uniform coverage when estimate STR allele sizes, the exome pipeline will likely not produce accurate size estimate. It can be used to find check if samples are outliers at a given STR locus. This pipeline requires that all samples run together should have been sequenced using the same technology, for example the same exome kit. A bed file of the target region must be set in `pipeline_config.groovy`:
 
