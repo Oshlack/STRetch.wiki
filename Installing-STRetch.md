@@ -1,5 +1,7 @@
 ### Requirements
 
+Operating system: Linux
+
 [Bpipe](http://docs.bpipe.org/)
 
 Python 3
