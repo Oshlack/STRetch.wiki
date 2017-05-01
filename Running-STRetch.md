@@ -1,16 +1,13 @@
-Run the appropriate pipeline (exome or WGS) using bpipe:
+# Quick start
 
-```bpipe run STRetch/pipelines/STRetch_exome_pipeline_meerkat.groovy sample_L001_R1.fastq.gz sample_L001_R2.fastq.gz```
+Run the WGS pipeline:
+
+```bpipe run STRetch/pipelines/STRetch_wgs_pipeline.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …```
 
 All reads are assumed to be paired end with filenames ending in
 `_R1.fastq.gz` and `_R2.fastq.gz`.
 Multiple samples can be run in the same command and will be processed in
-parallel and their STR variation compared to find outliers. For example:
-
-```bpipe run STRetch/pipelines/STRetch_exome_pipeline_meerkat.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz sample3_L001_R1.fastq.gz sample3_L001_R2.fastq.gz ...```
-
-Note: for exome samples, the exome target region must be set in the
-pipeline_config and is assumed to be the same for all samples.
+parallel and their STR variation compared to find outliers. 
 
 ### Sample data
 
@@ -56,7 +53,10 @@ STR_positions.bed is a bed file defining the positions of all STRs in the genome
 
 #### Exome or other targeted sequencing, starting from fastq files: _STRetch_exome_pipeline.groovy_
 
-Note that because STRetch assumes uniform coverage when estimate STR allele sizes, the exome pipeline will likely not produce accurate size estimate. It can be used to find check if samples are outliers at a given STR locus. This pipeline requires that all samples run together should have been sequenced using the same technology, for example the same exome kit. A bed file of the target region must be set in `pipeline_config.groovy`:
+Note that because STRetch assumes uniform coverage when estimate STR allele sizes, the exome pipeline will likely not produce accurate size estimate. It can be used to find check if samples are outliers at a given STR locus. This pipeline requires that all samples run together should have been sequenced using the same technology, for example the same exome kit. 
+
+Note: for exome samples, the exome target region must be set in the
+`pipeline_config` and is assumed to be the same for all samples.
 
 `EXOME_TARGET="target_region.bed"`
 
