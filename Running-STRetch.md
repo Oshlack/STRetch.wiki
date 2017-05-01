@@ -63,15 +63,15 @@ Note that because STRetch assumes uniform coverage when estimate STR allele size
 `bpipe run STRetch/pipelines/STRetch_exome_pipeline_meerkat.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
 
 
-Input file naming assumptions:
+### Input file naming assumptions
 
-Paired end fastq files:
+#### Paired end fastq files
 
 `Sample.X_R1.fastq.gz Sample.X_R2.fastq.gz`
 
 Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored). Forward and reverse reads are indicated by _R1 and _R2.
 
-Mapped bam files:
+#### Mapped bam files
 
 `Sample.X.bam`
 
