@@ -34,8 +34,7 @@ STRetch provides three pipelines, depending on what type of sequencing you are d
 
 For all pipelines, if you analyse multiple samples together you can look for outliers in your set of samples.
 
-#### Whole genome sequencing starting from fastq files
-_STRetch_wgs_pipeline.groovy_
+#### Whole genome sequencing starting from fastq files: _STRetch_wgs_pipeline.groovy_
 
 This is the standard STRetch pipeline. It maps all paired-end reads against a reference genome containing STR-decoy chromosomes. It then uses reads mapping to the STR-decoy chromosomes to detect large STR expansions.
 
