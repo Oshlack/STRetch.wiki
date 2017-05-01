@@ -71,6 +71,8 @@ Note: for exome samples, the exome target region must be set in the
 
 Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored). Forward and reverse reads are indicated by _R1 and _R2.
 
+The pipeline only allows for one pair of fastq files per sample. If you have more (e.g. due to multiple lanes) you can simply concatenate the files (compressing and uncompressing as you go).
+
 #### Mapped bam files
 
 `Sample.X.bam`
