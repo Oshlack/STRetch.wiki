@@ -13,22 +13,23 @@ Python 3
 specific version of Python, which would look something like this
 `[where you installed conda]/miniconda3/envs/STR/bin/python`
 
-R 3 (tested on R version 3.3.1)
-- install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
-
-Command line tools
-- BWA (requires mem algorithm - tested on version 0.7.12)
-- Samtools (tested with version 1.3.1, some older versions have different options so may require you to adapt the pipeline)
-
 These commandline tools are required, but will already be installed by
 environment.yml as part of the python dependencies
 - BedTools
 - goleft
 
+R 3 (tested on R version 3.3.1)
+- install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
+
+Other command line tools
+- BWA (requires mem algorithm - tested on version 0.7.12)
+- Samtools (tested with version 1.3.1, some older versions have different options so may require you to adapt the pipeline)
+
+
 ### Reference data
 
 **Quick start for human data:**
-You can download a bundle of pre-indexed genomes with STR decoys and
+You can download a bundle of the pre-indexed hg19 genome with STR decoys and
 corresponding bed files [here](https://figshare.com/s/1a39be9282c90c4860cd).
 
 Required reference files:
