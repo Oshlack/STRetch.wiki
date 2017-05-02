@@ -78,8 +78,7 @@ cluster, where BWA and Samtools, Bpipe, Conda and R are already installed:
 $ cd /home/unix/hdashnow/git
 $ git clone git@github.com:hdashnow/STRetch.git
 ```
-Download reference data (approx. 12 Gig, so could take a while, I find
-downloading directly from Figshare using the browser to be faster)
+Download reference data (approx. 8 Gig, so could take a while)
 ```
 $ cd /group/bioi1/harrietd/git/STRetch
 $ mkdir reference-data
