@@ -1,4 +1,51 @@
-### Requirements
+# Quick Start Installation
+
+This is an example of installing STRetch using the install script. 
+It assumes R is already installed.
+
+The install script also downloads the hg19 genome and annotation files ~8 GB.
+It takes approximately 20 minutes (depending on your download speed)
+
+Run install script:
+```
+git clone git@github.com:Oshlack/STRetch.git STRetch
+cd STRetch
+./install.sh
+```
+
+Install R packages:
+```
+R
+> install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
+> q()
+```
+
+Download the test data
+```
+mkdir test
+cd test/
+wget -O testdata.zip https://ndownloader.figshare.com/articles/4762489?private_link=cc7347f4637d9a7fe22d
+unzip testdata.zip 
+rm testdata.zip
+```
+
+Edit pipeline_config file to point to the exome target:
+```
+vim ../pipelines/pipeline_config.groovy # or use the editor of your choice
+EXOME_TARGET="SCA8_region.bed"
+```
+
+Run the test data
+```
+../tools/bin/bpipe run ../pipelines/STRetch_exome_pipeline.groovy *.fastq.gz
+```
+
+Notes: 
+- If you would like to use the included PCR WGS reference set as controls, you will need to edit the "CONTROL" line in `pipeline_config.groovy`.
+- To use system versions of any software, simply edit `pipeline_config.groovy` to point to the location of the executables. 
+Be aware that using different versions of the tools can results in errors, especially older versions of Samtools.
+
+# Requirements
 
 Operating system: Linux
 
@@ -26,7 +73,7 @@ Other command line tools
 - Samtools (tested with version 1.3.1, some older versions have different options so may require you to adapt the pipeline)
 
 
-### Reference data
+# Reference data
 
 **Quick start for human data:**
 You can download a bundle of the pre-indexed hg19 genome with STR decoys and
@@ -61,7 +108,7 @@ For example:
 This file is produced by extracting the appropriate columns from Tandem Repeats
 Finder output.
 
-### Configuring STRetch
+# Configuring STRetch
 
 Create a text file `STRetch/pipelines/pipeline_config.groovy` (note this file
 must be in the same directory as the pipelines).
@@ -69,52 +116,3 @@ This will contain system-specific settings, especially paths to the locations
 of software and reference files.
 There is a template, and several examples provided in the form
 `pipeline_config_[cluster-name].groovy`.
-
-### Sample Installation
-
-This is an example of installing STRetch in my home directory on the Broad
-cluster, where BWA and Samtools, Bpipe, Conda and R are already installed:
-
-```
-$ cd /home/unix/hdashnow/git
-$ git clone git@github.com:hdashnow/STRetch.git
-```
-Download reference data (approx. 8 Gig, so could take a while)
-```
-$ cd /group/bioi1/harrietd/git/STRetch
-$ mkdir reference-data
-$ cd reference-data
-$ wget -O reference-data.zip https://ndownloader.figshare.com/articles/4658701?private_link=1a39be9282c90c4860cd
-$ unzip reference-data.zip
-```
-Install conda environment
-```
-$ cd /home/unix/hdashnow/git/STRetch
-$ conda env update -f environment.yml
-```
-Install R packages
-```
-$ R
-> install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
-> q()
-
-```
-Check locations of software
-```
-$ source activate STR # Activates the Conda environment
-$ which python
-$ which goleft
-```
-Set locations of software and reference files in pipeline_config.groovy
-```
-$ cd /home/unix/hdashnow/git/STRetch/pipelines
-$ cp pipeline_config_template.groovy pipeline_config.groovy
-```
-Edit pipeline_config.groovy as appropriate, for example I needed to set:
-```
-//STRetch installation location
-STRETCH='/home/unix/hdashnow/git/STRetch'
-// Software
-PYTHON='~/.conda/envs/STR/bin/python'
-GOLEFT='~/.conda/envs/STR/bin/goleft'
-```
