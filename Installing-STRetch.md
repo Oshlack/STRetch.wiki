@@ -4,9 +4,9 @@ This is an example of installing STRetch using the install script.
 It assumes R is already installed.
 
 The install script also downloads the hg19 genome and annotation files ~8 GB.
-It takes approximately 20 minutes (depending on your download speed)
+It takes approximately 20 minutes (depending on your download speed).
 
-Run install script:
+Download STRetch and run the install script:
 ```
 git clone git@github.com:Oshlack/STRetch.git STRetch
 cd STRetch
