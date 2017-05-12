@@ -1,4 +1,4 @@
-# Quick Start Installation
+## Quick Start Installation
 
 This is an example of installing STRetch using the install script. 
 It assumes R is already installed.
@@ -45,7 +45,7 @@ Notes:
 - To use system versions of any software, simply edit `pipeline_config.groovy` to point to the location of the executables. 
 Be aware that using different versions of the tools can results in errors, especially older versions of Samtools.
 
-# Requirements
+## Requirements
 
 Operating system: Linux
 
@@ -72,8 +72,7 @@ Other command line tools
 - BWA (requires mem algorithm - tested on version 0.7.12)
 - Samtools (tested with version 1.3.1, some older versions have different options so may require you to adapt the pipeline)
 
-
-# Reference data
+## Reference data
 
 **Quick start for human data:**
 You can download a bundle of the pre-indexed hg19 genome with STR decoys and
@@ -108,11 +107,11 @@ For example:
 This file is produced by extracting the appropriate columns from Tandem Repeats
 Finder output.
 
-# Configuring STRetch
+## Configuring STRetch
 
 Create a text file `STRetch/pipelines/pipeline_config.groovy` (note this file
 must be in the same directory as the pipelines).
 This will contain system-specific settings, especially paths to the locations
 of software and reference files.
-There is a template, and several examples provided in the form
-`pipeline_config_[cluster-name].groovy`.
+There is a template, and several examples provided:
+`pipelines/config-examples/pipeline_config_[cluster-name].groovy`.
