@@ -9,6 +9,8 @@ All reads are assumed to be paired end with filenames ending in
 Multiple samples can be run in the same command and will be processed in
 parallel and their STR variation compared to find outliers. 
 
+If you would like to use the included PCR WGS reference set as controls, you will need to edit the "CONTROL" line in `pipeline_config.groovy`. Otherwise by default STRetch will use all the other samples in your set as controls.
+
 ## STRetch pipelines
 
 STRetch provides three pipelines, depending on what type of sequencing you are doing and what format your data is in.
