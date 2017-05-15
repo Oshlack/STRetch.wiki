@@ -34,6 +34,7 @@ Edit pipeline_config file to point to the exome target:
 vim ../pipelines/pipeline_config.groovy # or use the editor of your choice
 EXOME_TARGET="SCA8_region.bed"
 ```
+(The test data only includes reads from one locus, so runs very quickly, but may produce warning messages about there being no data from many chromosomes - this is fine).
 
 Run the test data
 ```
