@@ -34,12 +34,12 @@ Edit pipeline_config file to point to the exome target:
 vim ../pipelines/pipeline_config.groovy # or use the editor of your choice
 EXOME_TARGET="SCA8_region.bed"
 ```
-(The test data only includes reads from one locus, so runs very quickly, but may produce warning messages about there being no data from many chromosomes - this is fine).
 
 Run the test data
 ```
 ../tools/bin/bpipe run ../pipelines/STRetch_exome_pipeline.groovy *.fastq.gz
 ```
+(The test data only includes reads from one locus, so runs very quickly, but may produce warning messages about there being no data from many chromosomes - this is fine)
 
 Notes: 
 - If you would like to use the included PCR WGS reference set as controls, you will need to edit the "CONTROL" line in `pipeline_config.groovy`.
