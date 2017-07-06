@@ -8,4 +8,4 @@
 
 [License](License)
 
-[How to cite](How to cite)
+[How to cite](How-to-cite)
