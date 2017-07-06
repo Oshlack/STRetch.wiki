@@ -7,3 +7,5 @@
 [Questions and Bugs](Questions-and-Bugs)
 
 [License](License)
+
+[How to cite](How to cite)
