@@ -1,10 +1,12 @@
 ## Final results
 
-sample.STRs.tsv contains STRetch results for all STR loci with any assigned reads in that sample (not all results are significant). 
+**sample.STRs.tsv** contains STRetch results for all STR loci with any assigned reads in that sample (not all results are significant). 
 
-STRs.tsv contains all STRetch results for all STR loci all samples in that batch with any assigned reads in any sample. If reads are only assigned for a given locus in in one sample, the other samples with show 0 reads.
+**STRs.tsv** contains all STRetch results for all STR loci all samples in that batch with any assigned reads in any sample. If reads are only assigned for a given locus in in one sample, the other samples with show 0 reads.
 
-Both files have the same columns, with one line per locus per sample:  
+Both files have the same columns, with one line per locus per sample.
+
+**Columns:**  
 chrom  
 start  
 end  
