@@ -4,6 +4,8 @@
 
 [Running STRetch](Running-STRetch)
 
+[Output files](Output-files)
+
 [Questions and Bugs](Questions-and-Bugs)
 
 [License](License)
