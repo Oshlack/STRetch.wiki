@@ -19,6 +19,8 @@ p_adj - adjusted p value, is this locus significantly expanded relative to other
 bpInsertion - estimated size of allele in bp inserted relative to the reference  
 repeatUnits - estimated total size of allele in repeat units
 
+The STR allele size estimates are only based on the reads in that sample, not the control information. The control is only used to calculate the outlier z scores and corresponding p values, asking the question: is the allele in this sample significantly longer than other samples? If you run a single sample, you simply get no values for the outlier z scores and p values.
+
 ## Intermediate files
 
 ### sample.STR_counts
