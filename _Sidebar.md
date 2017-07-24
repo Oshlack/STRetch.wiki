@@ -6,7 +6,7 @@
 
 [Output files](Output-files)
 
-[Troubleshooting](Troubleshooting)
+[Troubleshooting](Troubleshooting.md)
 
 [Questions and Bugs](Questions-and-Bugs)
 
