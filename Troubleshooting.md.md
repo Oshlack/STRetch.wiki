@@ -1,6 +1,6 @@
 # Troubleshooting
 
-## Samtools Errors
+## Samtools / libbz2 Errors
 
 If you get errors like this:
 
