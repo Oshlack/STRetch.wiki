@@ -6,6 +6,8 @@
 
 [Output files](Output-files)
 
+[Troubleshooting](Troubleshooting)
+
 [Questions and Bugs](Questions-and-Bugs)
 
 [License](License)
