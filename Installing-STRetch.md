@@ -116,3 +116,7 @@ This will contain system-specific settings, especially paths to the locations
 of software and reference files.
 There is a template, and several examples provided:
 `pipelines/config-examples/pipeline_config_[cluster-name].groovy`.
+
+## Troubleshooting ?
+
+See the [Troubleshooting](Troubleshooting.md) wiki page.
