@@ -1,0 +1,21 @@
+# Troubleshooting
+
+## Samtools Errors
+
+If you get errors like this:
+
+```
+ImportError: libbz2.so.1.0: cannot open shared object file: No such file or directory
+```
+
+Try switching from the Conda provided samtools to the one installed by pip:
+
+```bash
+cd tools
+source ./miniconda/bin/activate STR
+conda remove pysam
+pip install pysam
+rm bin/samtools 
+cd bin
+ln -s ../miniconda/envs/STR/bin/samtools
+```
