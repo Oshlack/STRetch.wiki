@@ -19,3 +19,25 @@ rm bin/samtools
 cd bin
 ln -s ../miniconda/envs/STR/bin/samtools
 ```
+
+## Bedtools Errors
+
+If you see errors like this:
+
+```
+Traceback (most recent call last):
+  File "/home/simon.sadedin/work/STRetch/scripts/identify_locus.py", line 10, in <module>
+    import pybedtools as bt
+ImportError: No module named 'pybedtools'
+```
+
+Switching to pybedtools provided by pip may resolve your issue:
+
+```
+cd tools
+source ./miniconda/bin/activate STR
+conda remove bedtools
+pip install pybedtools
+```
+
+
