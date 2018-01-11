@@ -19,6 +19,8 @@ cd bin
 ln -s ../bwa.kit/samtools
 ```
 
+## Empty intermediate files when starting from a bam
 
+Check that that the reference genome used to generate your bam matches up with the bed file you pass to STRetch. For example are chromosomes labelled "chr1" or just "1"?
 
 
