@@ -65,4 +65,12 @@ The pipeline only allows for one pair of fastq files per sample. If you have mor
 
 Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored).
 
+## Making your own custom contol data
 
+If you have a set of samples you would like to use as controls for future samples, simply run all samples using the STRetch pipeline, then re-run the `estimateSTR.py` script in the same working directory with the `--emit` option, like so:
+
+`STRetch/tools/bin/python STRetch/scripts/estimateSTR.py --model STRetch/scripts/STRcov.model.csv --emit my_controls.tsv`
+
+When running STRetch with your new samples, edit the file `STRetch/pipelines/pipeline_config.groovy`:
+
+`CONTROL="my_controls.tsv"`
