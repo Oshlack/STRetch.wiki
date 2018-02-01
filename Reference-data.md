@@ -62,3 +62,7 @@ STRdecoys.sorted.bed
 ```
 
 If any of these files are missing, STRetch will not run!
+
+### Solutions to common reference issues
+- Make sure your chromosomes names match up in all files, for example "chr1" vs "1". You may need to edit the simpleRepeat bed file to ensure they match.
+- Make sure all your files are sorted.
