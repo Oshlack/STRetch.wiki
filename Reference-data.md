@@ -5,7 +5,7 @@ Here is an example using hg38. Place reference data in `STRetch/reference-data`.
 ## Create an STRdecoy reference genome
 
 Obtain a fasta file of your reference genome:  
-For example download hg38 from [http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/). Or the [GATK resource bundle](https://software.broadinstitute.org/gatk/download/bundle).  You will need uncompressed fasta for the following steps. Let's say for example that you have downloaded hg38, extracted it, and named it `hg38.fasta`.
+For example download hg38 from [UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/) or the [GATK resource bundle](https://software.broadinstitute.org/gatk/download/bundle).  You will need uncompressed fasta for the following steps. Let's say for example that you have downloaded hg38, extracted it, and named it `hg38.fasta`.
 
 Generate STR decoy chromosomes:  
 `python decoy_STR.py --length 2000 > STRdecoys.fasta`
@@ -30,8 +30,7 @@ Generate genome file:
 
 ### Create a BED file specifying all STRs in the reference genome
 
-Download the Tandem Repeats Finder annotation of the reference genome from UCSC:  
-[http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/)  
+Download the Tandem Repeats Finder annotation of the reference genome from [UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/)  
 File name: `hg38.simpleRepeat.txt.gz`
 
 Filter to only repeat units of 6bp or less, then extract columns required to create a bed file:  
