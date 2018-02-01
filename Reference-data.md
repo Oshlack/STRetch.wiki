@@ -6,13 +6,12 @@ Here is an example using hg38. Place reference data in `STRetch/reference-data`.
 
 Obtain a fasta file of your reference genome:  
 For example you could download hg38 from [UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/). You will need uncompressed fasta for the following steps. Let's say for example that you have downloaded hg38, extracted it, and named it `hg38.fasta` like this:  
-```
-wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz -O hg38.fasta.gz
+```wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz -O hg38.fasta.gz
 gzip -d hg38.fasta.gz
 ```
 
 Generate STR decoy chromosomes:  
-```python decoy_STR.py --length 2000 > STRdecoys.fasta```
+`python decoy_STR.py --length 2000 > STRdecoys.fasta`
 
 Add STR decoy chromosomes to your reference genome:  
 `cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
