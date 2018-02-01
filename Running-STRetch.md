@@ -31,11 +31,11 @@ On multiple samples:
 
 ### Whole genome sequencing starting from mapped bam files: _STRetch_wgs_bam_pipeline.groovy_
 
-This pipeline takes a position sorted mapped bam file and extracts reads from it likely to contain STR sequence. These reads are then mapped against a new reference genome containg STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
+This pipeline takes a position sorted mapped bam file and extracts reads from it likely to contain STR sequence. Specifically, all reads mapping to any STRs, flanking sequence, and unmapped reads. These reads are then mapped against a new reference genome containing STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
 
 `bpipe run STRetch/pipelines/STRetch_wgs_bam_pipeline.groovy STR_positions.bed  sample1.bam sample2.bam`
 
-STR_positions.bed is a bed file defining the positions of all STRs in the genome. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline.
+STR_positions.bed is a bed file defining the positions of *all STRs* in the genome, for example `hg19.simpleRepeat_period1-6.dedup.sorted.bed`. Using a bed file that only specifies some STRs may cause STRetch to miss expansions. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline. This be file must not contain two STRs at the same position (this does occur in some genome annotations, see [Reference data](Reference-data) for more details)
 
 ### Exome or other targeted sequencing, starting from fastq files: _STRetch_exome_pipeline.groovy_
 
