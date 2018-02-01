@@ -17,7 +17,7 @@ Generate STR decoy chromosomes:
 Add STR decoy chromosomes to your reference genome:  
 `cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
 
-Sort the fasta file:  
+Sort the fasta file and make sure lines are a uniform length:  
 `python STRetch/scripts/sort_fasta.py --infile hg38.STRdecoys.fasta --outfile hg38.STRdecoys.sorted.fasta`
 
 ### Create some extra indices required for the STRetch pipeline
