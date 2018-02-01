@@ -1,6 +1,32 @@
 ## Making your own reference data
 
-Example using hg38
+Here is an example using hg38. Place reference data in `STRetch/reference-data`.
+
+## Create an STRdecoy reference genome
+
+Obtain a fasta file of your reference genome:  
+For example download hg38 from [http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/). Or the [GATK resource bundle](https://software.broadinstitute.org/gatk/download/bundle).  You will need uncompressed fasta for the following steps. Let's say for example that you have downloaded hg38, extracted it, and named it `hg38.fasta`.
+
+Generate STR decoy chromosomes:  
+`python decoy_STR.py --length 2000 > STRdecoys.fasta`
+
+Add STR decoy chromosomes to your reference genome:  
+`cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
+
+### Create some extra indices required for the STRetch pipeline
+
+Index for BWA:  
+`bwa index hg38.STRdecoys.fasta`
+
+Generate faidx index:  
+`samtools faidx hg38.STRdecoys.fasta`
+
+Create BED file specifying locations of STR decoy chromosomes:  
+`grep STR hg38.STRdecoys.fasta.fai | awk -v OFS='\t' '{ print $1, 0, $2 -1 }' > STRdecoys.bed`
+
+Generate genome file:  
+`cut -f1,2  hg38.fasta.fai >  hg38.genome`
+
 
 ### Create a BED file specifying all STRs in the reference genome
 
