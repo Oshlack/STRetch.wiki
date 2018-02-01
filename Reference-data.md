@@ -12,7 +12,7 @@ gzip -d hg38.fasta.gz
 ```
 
 Generate STR decoy chromosomes:  
-`python decoy_STR.py --length 2000 > STRdecoys.fasta`
+`python STRetch/decoy_STR.py --length 2000 > STRdecoys.fasta`
 
 Add STR decoy chromosomes to your reference genome:  
 `cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
