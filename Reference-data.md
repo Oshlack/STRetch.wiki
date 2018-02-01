@@ -12,10 +12,10 @@ gzip -d hg38.fasta.gz
 ```
 
 Generate STR decoy chromosomes:  
-`python STRetch/decoy_STR.py --length 2000 > STRdecoys.fasta`
+`python STRetch/scripts/decoy_STR.py --length 2000 > STRdecoys.fasta`
 
 Add STR decoy chromosomes to your reference genome:  
-`cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
+`cat hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
 
 Sort the fasta file and make sure lines are a uniform length:  
 `python STRetch/scripts/sort_fasta.py --infile hg38.STRdecoys.fasta --outfile hg38.STRdecoys.sorted.fasta`
@@ -41,10 +41,12 @@ Generate genome file:
 ### Create a BED file specifying all STRs in the reference genome
 
 Download the Tandem Repeats Finder annotation of the reference genome from [UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/)  
-File name: `hg38.simpleRepeat.txt.gz`
+File name: `hg38.simpleRepeat.txt.gz`  
+`wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/simpleRepeat.txt.gz -O simpleRepeat.txt.gz`
 
 Filter to only repeat units of 6bp or less, then extract columns required to create a bed file:  
 `gzip -dc hg38.simpleRepeat.txt.gz | awk '($6 <= 6)' | awk -v OFS='\t' '{print $2,$3,$4,$17,$7}' > hg38.simpleRepeat_period1-6.bed`
+
 
 Remove duplicate lines (lines where two different repeat units are annotated at the same locus):  
 `Rscript STRetch/scripts/dedupSTRannotation.R -i hg38.simpleRepeat_period1-6.bed -o hg38.simpleRepeat_period1-6.dedup.bed`
