@@ -13,19 +13,25 @@ Generate STR decoy chromosomes:
 Add STR decoy chromosomes to your reference genome:  
 `cat  hg38.fasta STRdecoys.fasta > hg38.STRdecoys.fasta`
 
+Sort the fasta file:  
+`python STRetch/scripts/sort_fasta.py --infile hg38.STRdecoys.fasta --outfile hg38.STRdecoys.sorted.fasta`
+
 ### Create some extra indices required for the STRetch pipeline
 
 Index for BWA:  
-`bwa index hg38.STRdecoys.fasta`
+`bwa index hg38.STRdecoys.sorted.fasta`
 
 Generate faidx index:  
-`samtools faidx hg38.STRdecoys.fasta`
+`samtools faidx hg38.STRdecoys.sorted.fasta`
 
 Create BED file specifying locations of STR decoy chromosomes:  
-`grep STR hg38.STRdecoys.fasta.fai | awk -v OFS='\t' '{ print $1, 0, $2 -1 }' > STRdecoys.bed`
+`grep STR hg38.STRdecoys.sorted.fasta.fai | awk -v OFS='\t' '{ print $1, 0, $2 -1 }' > STRdecoys.bed`
+
+Sort the BED file:
+`bedtools sort -i STRdecoys.bed > STRdecoys.sorted.bed`
 
 Generate genome file:  
-`cut -f1,2  hg38.fasta.fai >  hg38.genome`
+`cut -f1,2  hg38.STRdecoys.sorted.fasta.fai >  hg38.STRdecoys.sorted.fasta.genome`
 
 
 ### Create a BED file specifying all STRs in the reference genome
@@ -41,3 +47,18 @@ Remove duplicate lines (lines where two different repeat units are annotated at 
 
 Sort:  
 `bedtools sort -i hg38.simpleRepeat_period1-6.dedup.bed > hg38.simpleRepeat_period1-6.dedup.sorted.bed`
+
+You should now, at a minimum, have the following files in `STRetch/reference-data`:  
+```
+hg38.simpleRepeat_period1-6.dedup.sorted.bed
+hg38.STRdecoys.sorted.fasta
+hg38.STRdecoys.sorted.fasta.amb
+hg38.STRdecoys.sorted.fasta.ann
+hg38.STRdecoys.sorted.fasta.bwt
+hg38.STRdecoys.sorted.fasta.genome
+hg38.STRdecoys.sorted.fasta.pac
+hg38.STRdecoys.sorted.fasta.sa
+STRdecoys.sorted.bed
+```
+
+If any of these files are missing, STRetch will not run!
