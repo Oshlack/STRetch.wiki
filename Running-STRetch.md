@@ -65,7 +65,7 @@ The pipeline only allows for one pair of fastq files per sample. If you have mor
 
 Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored).
 
-## Making your own custom contol data
+## Making your own custom control data
 
 If you have a set of samples you would like to use as controls for future samples, simply run all samples using the STRetch pipeline, then re-run the `estimateSTR.py` script in the same working directory with the `--emit` option, like so:
 
