@@ -13,13 +13,6 @@ cd STRetch
 ./install.sh
 ```
 
-Install R packages:
-```
-R
-> install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
-> q()
-```
-
 Download the test data
 ```
 mkdir test
@@ -65,9 +58,6 @@ These commandline tools are required, but will already be installed by
 environment.yml as part of the python dependencies
 - BedTools
 - goleft
-
-R 3 (tested on R version 3.3.1)
-- install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
 
 Other command line tools
 - BWA (requires mem algorithm - tested on version 0.7.12)
@@ -120,3 +110,15 @@ There is a template, and several examples provided:
 ## Troubleshooting ?
 
 See the [Troubleshooting](Troubleshooting.md) wiki page.
+
+## old STRetch version 0.1.0 - R requirements
+
+R 3 (tested on R version 3.3.1)
+- install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
+
+Install R packages:
+```
+R
+> install.packages(c('optparse','plyr','dplyr','tidyr','reshape2'))
+> q()
+```
