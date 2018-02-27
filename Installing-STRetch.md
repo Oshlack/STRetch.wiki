@@ -38,6 +38,7 @@ Notes:
 - If you would like to use the included PCR WGS reference set as controls, you will need to edit the "CONTROL" line in `pipeline_config.groovy`.
 - To use system versions of any software, simply edit `pipeline_config.groovy` to point to the location of the executables. 
 Be aware that using different versions of the tools can results in errors, especially older versions of Samtools.
+- If using STRetch on a cluster, you can use bpipe to send jobs to the queue. You will need to create `STRetch/pipelines/bpipe.config`. See (http://docs.bpipe.org/Guides/ResourceManagers/)[http://docs.bpipe.org/Guides/ResourceManagers/] for instructions, as will likely differ by cluster.
 
 ## Requirements
 
