@@ -4,11 +4,11 @@
 
 [Running STRetch](Running-STRetch)
 
-[Reference data for STRetch](Reference-Data)
-
 [Output files](Output-files)
 
 [Troubleshooting](Troubleshooting.md)
+
+[Custom reference data for STRetch](Reference-Data)
 
 [Questions and Bugs](Questions-and-Bugs)
 
