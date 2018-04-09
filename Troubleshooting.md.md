@@ -23,4 +23,21 @@ ln -s ../bwa.kit/samtools
 
 Check that that the reference genome used to generate your bam matches up with the bed file you pass to STRetch. For example are chromosomes labelled "chr1" or just "1"?
 
+## Common outputs that are not necessarily errors
+
+```
+chromosome: STR-ATCATG not found in 54.bam
+chromosome: STR-ATCC not found in 54.bam
+chromosome: STR-ATCCC not found in 54.bam
+```
+This indicates that no reads were found aligned to those chromosomes. This isn't necessarily an issue, for example there may be no ATCATG expansions in your sample.
+
+```
+***** WARNING: File 11.bam has inconsistent naming convention for record:
+chr1	70349896	70350046	1-1391/1	0	+
+
+***** WARNING: File 11.bam has inconsistent naming convention for record:
+chr1	70349896	70350046	1-1391/1	0	+
+```
+This is a common bedtools warning that I can't seem to suppress, but isn't cause for concern.
 
