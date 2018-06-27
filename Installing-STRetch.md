@@ -44,6 +44,8 @@ Be aware that using different versions of the tools can results in errors, espec
 
 Operating system: Linux
 
+Git and are Java required for the installation script to run. The remaining dependancies can be installed automatically.
+
 [Bpipe](http://docs.bpipe.org/)
 
 Python 3
