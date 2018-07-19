@@ -1,7 +1,7 @@
 ## Quick Start Installation
 
 This is an example of installing STRetch using the install script. 
-It assumes *Git* and *Java* are already installed.
+It assumes **Git** and **Java** are already installed.
 
 The install script also downloads the hg19 genome and annotation files ~8 GB.
 It takes approximately 20 minutes (depending on your download speed).
@@ -44,7 +44,7 @@ Be aware that using different versions of the tools can results in errors.
 
 Operating system: Linux
 
-Git and are Java required for the installation script to run. The remaining dependancies can be installed automatically.
+Git and Java (tested on version 1.8) are required for the installation script to run. The remaining dependancies can be installed automatically.
 
 [Bpipe](http://docs.bpipe.org/)
 
