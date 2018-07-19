@@ -33,6 +33,8 @@ On multiple samples:
 
 This pipeline takes a position sorted mapped bam or cram file and extracts reads from it likely to contain STR sequence. Specifically, all reads mapping to any STRs, flanking sequence, and unmapped reads. These reads are then mapped against a new reference genome containing STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
 
+If using cram input files, make sure to set `CRAM_REF=reference_genome.fasta` in `pipeline_config.groovy` to the reference genome used to create the cram files.
+
 `bpipe run STRetch/pipelines/STRetch_wgs_bam_pipeline.groovy STR_positions.bed  sample1.bam sample2.bam`
 
 STR_positions.bed is a bed file defining the positions of *all STRs* in the genome, for example `hg19.simpleRepeat_period1-6.dedup.sorted.bed`. Using a bed file that only specifies some STRs may cause STRetch to miss expansions. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline. This be file must not contain two STRs at the same position (this does occur in some genome annotations, see [Reference data](Reference-data) for more details)
@@ -42,7 +44,7 @@ STR_positions.bed is a bed file defining the positions of *all STRs* in the geno
 Note that because STRetch assumes uniform coverage when estimate STR allele sizes, the exome pipeline will likely not produce accurate size estimate. It can be used to find check if samples are outliers at a given STR locus. This pipeline requires that all samples run together should have been sequenced using the same technology, for example the same exome kit. 
 
 Note: for exome samples, the exome target region must be set in the
-`pipeline_config` and is assumed to be the same for all samples.
+`pipeline_config.groovy` and is assumed to be the same for all samples.
 
 `EXOME_TARGET="target_region.bed"`
 
