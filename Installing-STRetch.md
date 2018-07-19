@@ -46,7 +46,7 @@ Operating system: Linux
 
 Git and Java (tested on version 1.8) are required for the installation script to run. The remaining dependancies can be installed automatically.
 
-[Bpipe](http://docs.bpipe.org/)
+[Bpipe](http://docs.bpipe.org/) - this pipeline software runs the STRetch pipelines
 
 Python 3
 - See `environment.yml` for specific packages
@@ -67,7 +67,7 @@ Other command line tools
 - BWA (requires mem algorithm - tested on version 0.7.12)
 - Samtools
 - Picard
-- [Bazam](https://github.com/ssadedin/bazam) for extracting reads from bam/cram files
+- [Bazam](https://github.com/ssadedin/bazam) - for extracting reads if starting from bam/cram files
 
 ## Reference data
 
