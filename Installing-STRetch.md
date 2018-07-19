@@ -1,7 +1,7 @@
 ## Quick Start Installation
 
 This is an example of installing STRetch using the install script. 
-It assumes R is already installed.
+It assumes *Git* and *Java* are already installed.
 
 The install script also downloads the hg19 genome and annotation files ~8 GB.
 It takes approximately 20 minutes (depending on your download speed).
@@ -37,8 +37,8 @@ Run the test data
 Notes: 
 - If you would like to use the included PCR WGS reference set as controls, you will need to edit the "CONTROL" line in `pipeline_config.groovy`.
 - To use system versions of any software, simply edit `pipeline_config.groovy` to point to the location of the executables. 
-Be aware that using different versions of the tools can results in errors, especially older versions of Samtools.
-- If using STRetch on a cluster, you can use bpipe to send jobs to the queue. You will need to create `STRetch/pipelines/bpipe.config`. See http://docs.bpipe.org/Guides/ResourceManagers/ for instructions, as will likely differ by cluster.
+Be aware that using different versions of the tools can results in errors.
+- If using STRetch on a cluster, you can use bpipe to send jobs to the queue. You will need to create `STRetch/pipelines/bpipe.config`. See http://docs.bpipe.org/Guides/ResourceManagers/ for instructions, as they will likely differ by cluster.
 
 ## Requirements
 
@@ -61,10 +61,13 @@ These commandline tools are required, but will already be installed by
 environment.yml as part of the python dependencies
 - BedTools
 - goleft
+- mosdepth
 
 Other command line tools
 - BWA (requires mem algorithm - tested on version 0.7.12)
-- Samtools (tested with version 1.3.1, some older versions have different options so may require you to adapt the pipeline)
+- Samtools
+- Picard
+- [Bazam](https://github.com/ssadedin/bazam) for extracting reads from bam/cram files
 
 ## Reference data
 
