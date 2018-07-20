@@ -39,7 +39,7 @@ If using cram input files, make sure to set `CRAM_REF=reference_genome.fasta` in
 
 STR_positions.bed is a bed file defining the positions of *all STRs* in the genome, for example `hg19.simpleRepeat_period1-6.dedup.sorted.bed`. Using a bed file that only specifies some STRs may cause STRetch to miss expansions. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline. This be file must not contain two STRs at the same position (this does occur in some genome annotations, see [Reference data](Reference-data) for more details)
 
-You can additionally run multiple instances of BWA in parallel to speed up the read extraction and mapping time. To do this, set the `bwa_parallelism` parameter. For example `-p bwa_parallelism=12` would run BWA 12 times in parallel for each sample. You can also use the bpipe `-n` parameter to limit the total number of jobs. Please see the [Bpipe documentation](http://docs.bpipe.org/Commands/run/).
+You can additionally run multiple instances of BWA in parallel to speed up the read extraction and mapping time. To do this, set the `bwa_parallelism` parameter. For example `-p bwa_parallelism=12` would run BWA 12 times in parallel for each sample. You can also use the bpipe `-n` parameter to limit concurrency. Please see the [Bpipe documentation](http://docs.bpipe.org/Commands/run/).
 
 ### Exome or other targeted sequencing, starting from fastq files: _STRetch_exome_pipeline.groovy_
 
