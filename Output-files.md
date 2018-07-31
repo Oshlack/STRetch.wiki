@@ -15,7 +15,7 @@ repeatunit
 reflen - number of repeat units in the reference   
 locuscoverage - number of STR reads assigned to that locus  
 outlier - z score testing for outliers  
-p_adj - adjusted p value, is this locus significantly expanded relative to other samples?  
+p_adj - adjusted p value, is this locus significantly expanded relative to other samples? (p values have already been adjusted for multiple testing using the Benjamini-Hochberg method)  
 bpInsertion - estimated size of allele in bp inserted relative to the reference  
 repeatUnits - estimated total size of allele in repeat units
 
