@@ -1,3 +1,3 @@
 If using STRetch, please cite:
 
-Dashnow H, et al. STRetch: detecting and discovering pathogenic short tandem repeats expansions. bioRxiv. 2017. [https://doi.org/10.1101/159228].
+Dashnow, Harriet, Monkol Lek, Belinda Phipson, Andreas Halman, Simon Sadedin, Andrew Lonsdale, Mark Davis, et al. 2018. “STRetch: Detecting and Discovering Pathogenic Short Tandem Repeat Expansions.” Genome Biology 19 (1): 121. [https://doi.org/10.1186/s13059-018-1505-2](https://doi.org/10.1186/s13059-018-1505-2)
