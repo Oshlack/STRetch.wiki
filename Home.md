@@ -1,4 +1,4 @@
-Note: this software is still very much in development, so use at own risk, and feel free to report any bugs.
+Note: this software is still in development, features are still being added. Please feel feel free to report any bugs.
 
 # STRetch
 
