@@ -44,7 +44,11 @@ Be aware that using different versions of the tools can results in errors.
 
 Operating system: Linux
 
-Git and Java (tested on version 1.8) are required for the installation script to run. The remaining dependancies can be installed automatically.
+The installation script requires the following to run (most of of these will already be installed on many systems). The remaining dependancies can be installed automatically.
+- Git
+- Java (tested on version 1.8)
+- bzip2
+- unzip
 
 [Bpipe](http://docs.bpipe.org/) - this pipeline software runs the STRetch pipelines
 
