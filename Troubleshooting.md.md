@@ -23,6 +23,10 @@ ln -s ../bwa.kit/samtools
 
 Check that that the reference genome used to generate your bam matches up with the bed file you pass to STRetch. For example are chromosomes labelled "chr1" or just "1"?
 
+## Pipeline terminates unexpectedly (especially during the alignment stage)
+
+Make sure you have allocated sufficient memory. The `STRetch_wgs_bam_pipeline.groovy` requires 25-32 Gb memory to process a typical 40x PCR-free whole human genome. This number could be higher depending on specific data features like the number of unmapped reads and the number of read pairs that map disparately.
+
 ## Common outputs that are not necessarily errors
 
 ```
