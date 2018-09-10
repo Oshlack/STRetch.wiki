@@ -50,7 +50,7 @@ Note: for exome samples, the exome target region must be set in the
 
 `EXOME_TARGET="target_region.bed"`
 
-`STRetch/tools/bin/bpipe run STRetch/pipelines/STRetch_exome_pipeline_meerkat.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
+`STRetch/tools/bin/bpipe run STRetch/pipelines/STRetch_exome_pipeline.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
 
 
 ## Input file naming assumptions
