@@ -31,7 +31,7 @@ On multiple samples:
 
 ### Whole genome sequencing starting from mapped bam files: _STRetch_wgs_bam_pipeline.groovy_
 
-This pipeline takes a position sorted mapped bam <!---or cram---> file and extracts reads from it likely to contain STR sequence. Specifically, all reads mapping to any STRs, flanking sequence, and unmapped reads. These reads are then mapped against a new reference genome containing STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
+This pipeline takes a position sorted mapped bam file and extracts reads from it likely to contain STR sequence. Specifically, all reads mapping to any STRs, flanking sequence, and unmapped reads. These reads are then mapped against a new reference genome containing STR-decoy chromosomes and the pipeline continues much as the standard STRetch WGS pipeline.
 
 <!---If using cram input files, make sure to set `CRAM_REF=reference_genome.fasta` in `pipeline_config.groovy` to the reference genome used to create the cram files.--->
 
