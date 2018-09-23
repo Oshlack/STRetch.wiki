@@ -110,7 +110,7 @@ Finder output.
 
 ## Configuring STRetch
 
-Create a text file `STRetch/pipelines/pipeline_config.groovy` (note this file
+`install.sh` will create a text file `STRetch/pipelines/pipeline_config.groovy` (note this file
 must be in the same directory as the pipelines).
 This will contain system-specific settings, especially paths to the locations
 of software and reference files.
