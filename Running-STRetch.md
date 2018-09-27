@@ -52,23 +52,6 @@ Note: for exome samples, the exome target region must be set in the
 
 `STRetch/tools/bin/bpipe run STRetch/pipelines/STRetch_exome_pipeline.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
 
-
-## Input file naming assumptions
-
-### Paired end fastq files
-
-`Sample.X_R1.fastq.gz Sample.X_R2.fastq.gz`
-
-Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored). Forward and reverse reads are indicated by _R1 and _R2.
-
-The pipeline only allows for one pair of fastq files per sample. If you have more (e.g. due to multiple lanes) you can simply concatenate the files (compressing and uncompressing as you go).
-
-### Mapped bam files
-
-`Sample.X.bam`
-
-Where sample is a unique sample name and is separated from the rest by “.” X can be anything (and is ignored).
-
 ## Making your own custom control data
 
 If you have a set of samples you would like to use as controls for future samples, simply run all samples using the STRetch pipeline, then re-run the `estimateSTR.py` script in the same working directory with the `--emit` option, like so:
