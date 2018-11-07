@@ -1,6 +1,8 @@
 ## Making your own reference data
 
-Here is an example using hg38. Place reference data in `STRetch/reference-data`.
+Although it has only been tested on humans, STRetch can be run using any reasonably complete reference genome.
+
+Here is an example of generating a new STRetch reference genome using hg38. Place reference data in `STRetch/reference-data` and edit `pipeline_config.groovy` to point to the new reference data.
 
 ### Create an STR decoy reference genome
 
@@ -40,6 +42,10 @@ Generate genome file:
 
 ### Create a BED file specifying all STRs in the reference genome
 
+For genomes listed in UCSC and annotated with STRs you can download and use this annotation. For genomes not listed in UCSC, see the instructions for running Tandem Repeat Finder below.
+
+#### For a genome that has already been annotated with STRs
+
 Download the Tandem Repeats Finder annotation of the reference genome from [UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/)  
 File name: `hg38.simpleRepeat.txt.gz`  
 `wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/simpleRepeat.txt.gz -O hg38.simpleRepeat.txt.gz`
@@ -53,6 +59,42 @@ Remove duplicate lines (lines where two different repeat units are annotated at 
 
 Sort:  
 `bedtools sort -i hg38.simpleRepeat_period1-6.dedup.bed > hg38.simpleRepeat_period1-6.dedup.sorted.bed`
+
+#### For a genome that has not been annotated with STRs
+
+For a new genome that has not already been annotated with STRs, you will need to run Tandem Repeat Finder.
+
+Download TRF from:
+[https://tandem.bu.edu/trf/trf409.linux64.download.html](https://tandem.bu.edu/trf/trf409.linux64.download.html)
+
+Move the file to your linux cluster, and set it to be executable. e.g.
+
+`chmod ug+xr trf409.linux64`
+
+Run TRF on your entire original reference genome (without the extra STR chromosomes). These are the default settings for TRF, except limiting it to detect STRs with up to 6bp repeat units.
+
+`./trf409.linux64 hg38.fasta 2 7 7 80 10 50 6 -dh`
+
+Convert to BED format with the provided script.
+
+`python STRetch/scripts/TRFdat_to_bed.py --dat hg38.fasta.2.7.7.80.10.50.6.dat --bed hg38.trf_period1-6.bed`
+
+Remove duplicate lines (lines where two different repeat units are annotated at the same locus):
+
+`Rscript STRetch/scripts/dedupSTRannotation.R -i hg38.trf_period1-6.bed -o hg38.trf_period1-6.dedup.bed`
+
+Sort:
+
+`bedtools sort -i hg38.trf_period1-6.dedup.bed > hg38.trf_period1-6.dedup.sorted.bed`
+
+
+### Check you have all the reference data required by STRetch
+
+Edit `pipeline_config.groovy` to point to these new fasta and bed files (the indexes must be in the same directory, but don't need to be specified). You will need to edit the lines:  
+```
+REF="/home/hdashnow/STRetch/reference-data/hg38.STRdecoys.sorted.fasta"
+STR_BED="/home/hdashnow/STRetch/reference-data/hg38.simpleRepeat_period1-6_dedup.sorted.bed"
+```
 
 You should now, at a minimum, have the following files in `STRetch/reference-data`:  
 ```
