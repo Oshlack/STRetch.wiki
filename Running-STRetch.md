@@ -39,7 +39,7 @@ This pipeline takes a position sorted mapped bam file and extracts reads from it
 
 all_STRs_in_genome.bed is a bed file defining the positions of *all STRs* in the genome, for example `hg19.simpleRepeat_period1-6.dedup.sorted.bed`. **WARNING:** using a bed file that only specifies some STRs may cause STRetch to miss expansions, this file must include all STRs in the genome. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline. This be file must not contain two STRs at the same position (this does occur in some genome annotations, see [Reference data](Reference-data) for more details)
 
-You can additionally run multiple instances of BWA in parallel to speed up the read extraction and mapping time. To do this, set the `bwa_parallelism` parameter. For example `-p bwa_parallelism=12` would run BWA 12 times in parallel for each sample. You can also use the bpipe `-n` parameter to limit concurrency. Please see the [Bpipe documentation](http://docs.bpipe.org/Commands/run/).
+You can additionally run multiple instances of BWA in parallel to speed up the read extraction and mapping time. To do this, set the `bwa_parallelism` parameter. For example `-p bwa_parallelism=12` would run BWA 12 times in parallel for each sample.
 
 ### Exome or other targeted sequencing, starting from fastq files: _STRetch_exome_pipeline.groovy_
 
@@ -51,6 +51,11 @@ Note: for exome samples, the exome target region must be set in the
 `EXOME_TARGET="target_region.bed"`
 
 `STRetch/tools/bin/bpipe run STRetch/pipelines/STRetch_exome_pipeline.groovy sample1_L001_R1.fastq.gz sample1_L001_R2.fastq.gz sample2_L001_R1.fastq.gz sample2_L001_R2.fastq.gz …`
+
+## Running STRetch in a cluster environment and more advanced bpipe options
+
+You can also use the bpipe `-n` parameter to limit concurrency. Please see the [Bpipe documentation](http://docs.bpipe.org/Commands/run/). `-n` is the number of threads, and STRetch is set to use 8 threads per sample for alignment by default, so if you set `-n` to less than 8 it will simply sit there and not run.
+In general, it's not necessary to set `-n`. Bpipe will not try to use more resources than are available. The exception to that is when you want to submit a large number of jobs to a cluster, in which case setting '-n' to a large number is generally the best strategy. For more information on using Bpipe to submit STRetch jobs directly to your cluster, please see the [Bpipe resource manager documentation](http://docs.bpipe.org/Guides/ResourceManagers/).
 
 ## Making your own custom control data
 
