@@ -29,7 +29,7 @@ Make sure you have allocated sufficient memory. The `STRetch_wgs_bam_pipeline.gr
 
 ## Not sure what's going on? Some useful things to try:
 
-- Update to the latest version of STRetch and run the install script.
+- Update to the latest version of STRetch, delete the 'tools' directory, and then run the install script.
 - Delete all intermediate files before re-running the pipeline. Or better yet run it in a fresh directory.
 - Try running one of the commands directly from the command line to see if it fails. i.e. the last line from `commandlog.txt` is the most recent command it tried to run.
 
