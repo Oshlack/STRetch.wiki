@@ -27,6 +27,11 @@ Check that that the reference genome used to generate your bam matches up with t
 
 Make sure you have allocated sufficient memory. The `STRetch_wgs_bam_pipeline.groovy` requires 25-32 Gb memory to process a typical 40x PCR-free whole human genome. This number could be higher depending on specific data features like the number of unmapped reads and the number of read pairs that map disparately.
 
+## Not sure what's going on? Some useful things to try:
+
+- Delete all intermediate files before re-running the pipeline. Or better yet run it in a fresh directory.
+- Try running one of the commands directly from the command line to see if it fails. i.e. the last line from `commandlog.txt` is the most recent command it tried to run.
+
 ## Common outputs that are not necessarily errors
 
 ```
