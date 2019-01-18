@@ -35,13 +35,13 @@ This pipeline takes a position sorted mapped bam file and extracts reads from it
 
 `STRetch/tools/bin/bpipe run -p input_regions=all_STRs_in_genome.bed STRetch/pipelines/STRetch_wgs_bam_pipeline.groovy sample1.bam sample2.bam`
 
-!<---
+<!--
 or 
 
 `STRetch/tools/bin/bpipe run -p input_regions=all_STRs_in_genome.bed -p CRAM_REF=reference_genome.fasta STRetch/pipelines/STRetch_wgs_bam_pipeline.groovy sample1.cram sample2.cram`
 
 If using cram input files, make sure to set `CRAM_REF=reference_genome.fasta` in `pipeline_config.groovy` to the reference genome used to create the cram files.
---->
+-->
 
 `all_STRs_in_genome.bed` is a bed file defining the positions of *all STRs* in the genome, for example `hg19.simpleRepeat_period1-6.dedup.sorted.bed`. **WARNING:** using a bed file that only specifies some STRs may cause STRetch to miss expansions, this file must include all STRs in the genome. It must match the reference genome used to produce the bam file, but doesn’t have to match the reference genome used for the rest of the pipeline. This be file must not contain two STRs at the same position (this does occur in some genome annotations, see [Reference data](Reference-data) for more details)
 
