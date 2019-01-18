@@ -63,7 +63,7 @@ Note: for exome samples, the exome target region must be set in the
 You can also use the bpipe `-n` parameter to limit concurrency. Please see the [Bpipe documentation](http://docs.bpipe.org/Commands/run/). `-n` is the number of threads, and STRetch is set to use 8 threads per sample for alignment by default, so if you set `-n` to less than 8 it will simply sit there and not run.
 In general, it's not necessary to set `-n`. Bpipe will not try to use more resources than are available. The exception to that is when you want to submit a large number of jobs to a cluster, in which case setting '-n' to a large number is generally the best strategy. For more information on using Bpipe to submit STRetch jobs directly to your cluster, please see the [Bpipe resource manager documentation](http://docs.bpipe.org/Guides/ResourceManagers/).
 
-Any setting in `pipeline_config.groovy` can also be set at the command line using the structure. For example:
+Any setting in `pipeline_config.groovy` can also be set at the command line using the `-p VARIABLE="content"` structure. For example:
 `-p EXOME_TARGET="SCA8_region.bed"`
 
 ## Making your own custom control data
