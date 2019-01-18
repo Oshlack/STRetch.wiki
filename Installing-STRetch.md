@@ -22,15 +22,9 @@ unzip testdata.zip
 rm testdata.zip
 ```
 
-Edit pipeline_config file to point to the exome target:
-```
-vim ../pipelines/pipeline_config.groovy # or use the editor of your choice
-EXOME_TARGET="SCA8_region.bed"
-```
-
 Run the test data
 ```
-../tools/bin/bpipe run ../pipelines/STRetch_exome_pipeline.groovy *.fastq.gz
+../tools/bin/bpipe run -p EXOME_TARGET="SCA8_region.bed" ../pipelines/STRetch_exome_pipeline.groovy *.fastq.gz
 ```
 (The test data only includes reads from one locus, so runs very quickly, but may produce warning messages about there being no data from many chromosomes - this is fine)
 
