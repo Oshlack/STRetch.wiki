@@ -76,7 +76,7 @@ Any setting in `pipeline_config.groovy` can also be set at the command line usin
 
 If you have a set of samples you would like to use as controls for future samples, simply run all samples using the STRetch pipeline, then re-run the `estimateSTR.py` script in the same working directory with the `--emit` option, like so:
 
-`STRetch/tools/bin/python STRetch/scripts/estimateSTR.py --locus_counts *.locus_counts --STR_counts *.STR_counts --median_cov *.median_cov --emit my_controls.tsv`
+`STRetch/tools/bin/python STRetch/scripts/estimateSTR.py --model STRetch/scripts/STRcov.model.csv --locus_counts *.locus_counts --STR_counts *.STR_counts --median_cov *.median_cov --emit my_controls.tsv`
 
 When running STRetch with your new samples, edit the file `STRetch/pipelines/pipeline_config.groovy`:
 
